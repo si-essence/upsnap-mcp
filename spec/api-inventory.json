@@ -1,0 +1,806 @@
+{
+  "project": "seriousm4x/UpSnap",
+  "version": "5.7.3",
+  "license": "MIT",
+  "commit": "14b9e031d5a97728820fd978dac2fd78fc457005",
+  "tag": "5.7.3",
+  "tagObject": "9b2e0dba0ebfb8fa719a1ce8ec776b58d322bc34",
+  "pocketbase": "v0.41.1",
+  "pocketbaseCommit": "f70b24e186df98df2e7ebc703f103cb94dc3ca63",
+  "root": ".",
+  "sourceSha256": "2f704f3e08ab582b14054f48fefabbdfc4f8497c2e26dab8634d9bc821077219",
+  "routeTreeSha256": "2389f238ea77e403cffb8b2bc4c87edf316e2b81076b69febd21a86bab9430e2",
+  "extractor": "Hand-written route facts for seriousm4x/UpSnap 5.7.3 (tag 5.7.3, commit 14b9e031d5a97728820fd978dac2fd78fc457005) and PocketBase v0.41.1 (commit f70b24e186df98df2e7ebc703f103cb94dc3ca63). UpSnap custom routes are the Router calls in backend/pb/pb.go. HandlerInitSuperuser exists in handlers.go and is not registered. Collection CRUD is the five record routes in apis/record_crud.go expanded for devices, ports, device_groups, settings_public, settings_private, users, and permissions. The device relation field is still named groups. PocketBase built-ins are the routes bound by apis.NewRouter and the admin UI static route in apis.Serve. No upstream file is copied into this package.",
+  "files": [
+    {
+      "path": "backend/pb/pb.go",
+      "sha256": "2f704f3e08ab582b14054f48fefabbdfc4f8497c2e26dab8634d9bc821077219"
+    },
+    {
+      "path": "backend/pb/handlers.go",
+      "sha256": "948102d814ef92c31a6b2e4f70f3b87382a77a71cb1afd017e93698e2dc15749"
+    },
+    {
+      "path": "backend/pb/handlerscan_linux.go",
+      "sha256": "f86973d0ea5f4fb398686a53b920e78f297344e279a371722e2dd2b087b68328"
+    },
+    {
+      "path": "backend/pb/handlerscan_other.go",
+      "sha256": "dfed99ed1ca25c4c11fe33972c8992b50136ebefe13fe9ae0982bfa6c42657ce"
+    },
+    {
+      "path": "backend/pb/middlewares.go",
+      "sha256": "5146fe15e7040ce3aed953b20b2a2c450f07287694a381abd667d65f7a4b3bfd"
+    },
+    {
+      "path": "backend/networking/magicpacket.go",
+      "sha256": "9139142d5adc9e1ba7d7bdd787f04eb966ce5df94965898b22258dbe33a822d8"
+    },
+    {
+      "path": "backend/networking/wake.go",
+      "sha256": "a4efdb795f0c86c469cb4d8baf6bd28024992e9ea57a19cd9701bb031bec5aec"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/upsnap/wake/{id}",
+      "operationId": "get_api_upsnap_wake_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerWake",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/wakegroup/{id}",
+      "operationId": "get_api_upsnap_wakegroup_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerWakeGroup",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/sleep/{id}",
+      "operationId": "get_api_upsnap_sleep_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerSleep",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/reboot/{id}",
+      "operationId": "get_api_upsnap_reboot_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerReboot",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/shutdown/{id}",
+      "operationId": "get_api_upsnap_shutdown_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerShutdown",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/shutdowngroup/{id}",
+      "operationId": "get_api_upsnap_shutdowngroup_id",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerShutdownGroup",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/scan",
+      "operationId": "get_api_upsnap_scan",
+      "sourceFile": "backend/pb/handlerscan_linux.go",
+      "handler": "HandlerScan",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "POST",
+      "path": "/api/upsnap/validate-cron",
+      "operationId": "post_api_upsnap_validate_cron",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerValidateCron",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/upsnap/manifest.webmanifest",
+      "operationId": "get_api_upsnap_manifest_webmanifest",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "HandlerWebsiteManifest",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/{path...}",
+      "operationId": "get_frontend_wildcard",
+      "sourceFile": "backend/pb/pb.go",
+      "handler": "Static",
+      "bucket": "upsnap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/devices/records",
+      "operationId": "get_api_collections_devices_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/devices/records/{id}",
+      "operationId": "get_api_collections_devices_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/devices/records",
+      "operationId": "post_api_collections_devices_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/devices/records/{id}",
+      "operationId": "patch_api_collections_devices_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/devices/records/{id}",
+      "operationId": "delete_api_collections_devices_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/ports/records",
+      "operationId": "get_api_collections_ports_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/ports/records/{id}",
+      "operationId": "get_api_collections_ports_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/ports/records",
+      "operationId": "post_api_collections_ports_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/ports/records/{id}",
+      "operationId": "patch_api_collections_ports_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/ports/records/{id}",
+      "operationId": "delete_api_collections_ports_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/device_groups/records",
+      "operationId": "get_api_collections_device_groups_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/device_groups/records/{id}",
+      "operationId": "get_api_collections_device_groups_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/device_groups/records",
+      "operationId": "post_api_collections_device_groups_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/device_groups/records/{id}",
+      "operationId": "patch_api_collections_device_groups_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/device_groups/records/{id}",
+      "operationId": "delete_api_collections_device_groups_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/settings_public/records",
+      "operationId": "get_api_collections_settings_public_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/settings_public/records/{id}",
+      "operationId": "get_api_collections_settings_public_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/settings_public/records",
+      "operationId": "post_api_collections_settings_public_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/settings_public/records/{id}",
+      "operationId": "patch_api_collections_settings_public_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/settings_public/records/{id}",
+      "operationId": "delete_api_collections_settings_public_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/settings_private/records",
+      "operationId": "get_api_collections_settings_private_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/settings_private/records/{id}",
+      "operationId": "get_api_collections_settings_private_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/settings_private/records",
+      "operationId": "post_api_collections_settings_private_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/settings_private/records/{id}",
+      "operationId": "patch_api_collections_settings_private_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/settings_private/records/{id}",
+      "operationId": "delete_api_collections_settings_private_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/users/records",
+      "operationId": "get_api_collections_users_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/users/records/{id}",
+      "operationId": "get_api_collections_users_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/users/records",
+      "operationId": "post_api_collections_users_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/users/records/{id}",
+      "operationId": "patch_api_collections_users_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/users/records/{id}",
+      "operationId": "delete_api_collections_users_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/permissions/records",
+      "operationId": "get_api_collections_permissions_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordsList",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/permissions/records/{id}",
+      "operationId": "get_api_collections_permissions_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordView",
+      "bucket": "collection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/permissions/records",
+      "operationId": "post_api_collections_permissions_records",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordCreate",
+      "bucket": "collection"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/permissions/records/{id}",
+      "operationId": "patch_api_collections_permissions_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordUpdate",
+      "bucket": "collection"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/permissions/records/{id}",
+      "operationId": "delete_api_collections_permissions_records_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_crud.go",
+      "handler": "recordDelete",
+      "bucket": "collection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "operationId": "get_api_health",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/health.go",
+      "handler": "healthCheck",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "operationId": "get_api_settings",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/settings.go",
+      "handler": "settingsList",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/settings",
+      "operationId": "patch_api_settings",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/settings.go",
+      "handler": "settingsSet",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/test/s3",
+      "operationId": "post_api_settings_test_s3",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/settings.go",
+      "handler": "settingsTestS3",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/test/email",
+      "operationId": "post_api_settings_test_email",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/settings.go",
+      "handler": "settingsTestEmail",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/apple/generate-client-secret",
+      "operationId": "post_api_settings_apple_generate_client_secret",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/settings.go",
+      "handler": "settingsGenerateAppleClientSecret",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections",
+      "operationId": "get_api_collections",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionsList",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections",
+      "operationId": "post_api_collections",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionCreate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/{collection}",
+      "operationId": "get_api_collections_collection",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionView",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/collections/{collection}",
+      "operationId": "patch_api_collections_collection",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionUpdate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/{collection}",
+      "operationId": "delete_api_collections_collection",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionDelete",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/collections/{collection}/truncate",
+      "operationId": "delete_api_collections_collection_truncate",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionTruncate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/collections/import",
+      "operationId": "put_api_collections_import",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionsImport",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/meta/scaffolds",
+      "operationId": "get_api_collections_meta_scaffolds",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionScaffolds",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/meta/oauth2-providers",
+      "operationId": "get_api_collections_meta_oauth2_providers",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionListOAuth2Providers",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/meta/dry-run-view",
+      "operationId": "post_api_collections_meta_dry_run_view",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/collection.go",
+      "handler": "collectionDryRunView",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/oauth2-redirect",
+      "operationId": "get_api_oauth2_redirect",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "oauth2SubscriptionRedirect",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/oauth2-redirect",
+      "operationId": "post_api_oauth2_redirect",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "oauth2SubscriptionRedirect",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/collections/{collection}/auth-methods",
+      "operationId": "get_api_collections_collection_auth_methods",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthMethods",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/auth-refresh",
+      "operationId": "post_api_collections_collection_auth_refresh",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthRefresh",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/auth-with-password",
+      "operationId": "post_api_collections_collection_auth_with_password",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthWithPassword",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/auth-with-oauth2",
+      "operationId": "post_api_collections_collection_auth_with_oauth2",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthWithOAuth2",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/request-otp",
+      "operationId": "post_api_collections_collection_request_otp",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordRequestOTP",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/auth-with-otp",
+      "operationId": "post_api_collections_collection_auth_with_otp",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthWithOTP",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/request-password-reset",
+      "operationId": "post_api_collections_collection_request_password_reset",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordRequestPasswordReset",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/confirm-password-reset",
+      "operationId": "post_api_collections_collection_confirm_password_reset",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordConfirmPasswordReset",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/request-verification",
+      "operationId": "post_api_collections_collection_request_verification",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordRequestVerification",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/confirm-verification",
+      "operationId": "post_api_collections_collection_confirm_verification",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordConfirmVerification",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/request-email-change",
+      "operationId": "post_api_collections_collection_request_email_change",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordRequestEmailChange",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/confirm-email-change",
+      "operationId": "post_api_collections_collection_confirm_email_change",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordConfirmEmailChange",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collections/{collection}/impersonate/{id}",
+      "operationId": "post_api_collections_collection_impersonate_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/record_auth.go",
+      "handler": "recordAuthImpersonate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs",
+      "operationId": "get_api_logs",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/logs.go",
+      "handler": "logsList",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/logs",
+      "operationId": "delete_api_logs",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/logs.go",
+      "handler": "logsTruncate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs/stats",
+      "operationId": "get_api_logs_stats",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/logs.go",
+      "handler": "logsStats",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs/{id}",
+      "operationId": "get_api_logs_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/logs.go",
+      "handler": "logsView",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/backups",
+      "operationId": "get_api_backups",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupsList",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/backups",
+      "operationId": "post_api_backups",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupCreate",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/backups/upload",
+      "operationId": "post_api_backups_upload",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupUpload",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/backups/{key}",
+      "operationId": "get_api_backups_key",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupDownload",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/backups/{key}",
+      "operationId": "delete_api_backups_key",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupDelete",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/backups/{key}/restore",
+      "operationId": "post_api_backups_key_restore",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/backup.go",
+      "handler": "backupRestore",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/crons",
+      "operationId": "get_api_crons",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/cron.go",
+      "handler": "cronsList",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/crons/{id}",
+      "operationId": "post_api_crons_id",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/cron.go",
+      "handler": "cronRun",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/files/token",
+      "operationId": "post_api_files_token",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/file.go",
+      "handler": "fileToken",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/files/{collection}/{recordId}/{filename}",
+      "operationId": "get_api_files_collection_recordId_filename",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/file.go",
+      "handler": "download",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batch",
+      "operationId": "post_api_batch",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/batch.go",
+      "handler": "batchTransaction",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/api/realtime",
+      "operationId": "get_api_realtime",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/realtime.go",
+      "handler": "realtimeConnect",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/realtime",
+      "operationId": "post_api_realtime",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/realtime.go",
+      "handler": "realtimeSetSubscriptions",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sql",
+      "operationId": "post_api_sql",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/sql.go",
+      "handler": "runSQL",
+      "bucket": "pocketbase"
+    },
+    {
+      "method": "GET",
+      "path": "/_/{path...}",
+      "operationId": "get_admin_ui_wildcard",
+      "sourceFile": "ganigeorgiev.com/pocketbase/pocketbase@v0.41.1/apis/serve.go",
+      "handler": "Static",
+      "bucket": "pocketbase"
+    }
+  ]
+}
